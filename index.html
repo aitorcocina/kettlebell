@@ -311,7 +311,7 @@ m1:[['adu','glu'],['gem']],m2:[['isq','lum'],['adu']],m3:[['isq','gem'],['lum']]
 const MN={quad:'Cuádriceps',glu:'Glúteos',isq:'Isquios',adu:'Aductores',gem:'Gemelos',abd:'Abdomen',obl:'Oblicuos',lum:'Lumbares',dor:'Dorsales',tra:'Trapecio',hom:'Hombros',pec:'Pectoral',bic:'Bíceps',tri:'Tríceps',ant:'Antebrazos'};
 const VID={swing:'5l1icDVpPu0',atw:'Y7dDwbtiiNM',side:'wVuAQxWZgbc',pull:'kMpCl05DmXI',row2:'t7dkLHdZ9uM',sqp:'VC6LZ7YO-hs',row1:'uQZZdGF16KQ',clean:'LfBaSjDt4QA',
  lunge:'F7NI_CNldgk',goblet:'C3qmbAFXCZo',halo:'85X6nloYH9U',rdl:'6FPvB2M1nbA',push:'Pmiqc-drIwA',russ:'jjyR6Z1U4dA'};
-const YT=Object.assign({},VID,{russ:'7XUglHKRyMo'});for(let i=1;i<=13;i++)VID['m'+i]='local';['swing','atw','side','pull','row2','sqp','clean','lunge','goblet','halo','rdl','push','russ'].forEach(k=>VID[k]='local');
+const YT=Object.assign({},VID,{russ:'7XUglHKRyMo',row1:'9Q9gwoXHn1o'});for(let i=1;i<=13;i++)VID['m'+i]='local';['swing','atw','side','pull','row2','sqp','row1','clean','lunge','goblet','halo','rdl','push','russ'].forEach(k=>VID[k]='local');
 const LX=Object.fromEntries(LIB.map(e=>[e.id,e]));
 const thumb=id=>VID[id]==='local'?`mov/${id}.jpg`:VID[id]?`https://i.ytimg.com/vi/${VID[id]}/hqdefault.jpg`:'';
 const muLine=e=>{const m=MU[e.id]||[[],[]];return(m[0].length?`<b>${m[0].map(k=>MN[k]).join(', ')}</b>`:'')+(m[1].length?`, y también ${m[1].map(k=>MN[k].toLowerCase()).join(', ')}`:'')};
