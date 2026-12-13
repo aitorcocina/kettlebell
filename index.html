@@ -134,6 +134,7 @@ img{display:block}
 .vwrap{position:relative;background:var(--iron);overflow:hidden}
 .vwrap iframe{position:absolute;border:0;pointer-events:none}
 .vwrap.fill iframe{inset:0;width:100%;height:100%}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .fx{position:absolute;top:calc(var(--st) + 14px);right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--chalk);display:grid;place-items:center}
 .fx svg{width:18px;height:18px;stroke:var(--iron);stroke-width:2.4;fill:none}
 .ficha{max-width:780px;margin:0 auto;padding:22px 22px calc(40px + var(--sb))}
@@ -309,13 +310,15 @@ m1:[['adu','glu'],['gem']],m2:[['isq','lum'],['adu']],m3:[['isq','gem'],['lum']]
 const MN={quad:'Cuádriceps',glu:'Glúteos',isq:'Isquios',adu:'Aductores',gem:'Gemelos',abd:'Abdomen',obl:'Oblicuos',lum:'Lumbares',dor:'Dorsales',tra:'Trapecio',hom:'Hombros',pec:'Pectoral',bic:'Bíceps',tri:'Tríceps',ant:'Antebrazos'};
 const VID={swing:'5l1icDVpPu0',atw:'Y7dDwbtiiNM',side:'wVuAQxWZgbc',pull:'kMpCl05DmXI',row2:'t7dkLHdZ9uM',sqp:'VC6LZ7YO-hs',row1:'uQZZdGF16KQ',clean:'LfBaSjDt4QA',
  lunge:'F7NI_CNldgk',goblet:'C3qmbAFXCZo',halo:'85X6nloYH9U',rdl:'6FPvB2M1nbA',push:'Pmiqc-drIwA',russ:'jjyR6Z1U4dA'};
-Object.assign(VID,{m1:'gNBCvgJfUQY',m2:'yTK709M7Fbo',m3:'GMYMWEkki6U',m4:'-5cxxU-z6_M',m5:'NP4PrPHpQIE',m6:'08hDppgS370',m7:'dzyTdAJmRyY',m8:'2of247Kt0tU',m9:'bfJabpwvP-g',m10:'g4YS_MxLNuI',m11:'pjmR5Kacu1w',m12:'MDFAQoOuUvo',m13:'H5bjGU7hUeA'});
+for(let i=1;i<=13;i++)VID['m'+i]='local';
 const LX=Object.fromEntries(LIB.map(e=>[e.id,e]));
-const thumb=id=>VID[id]?`https://i.ytimg.com/vi/${VID[id]}/hqdefault.jpg`:'';
+const thumb=id=>VID[id]==='local'?`mov/${id}.jpg`:VID[id]?`https://i.ytimg.com/vi/${VID[id]}/hqdefault.jpg`:'';
 const muLine=e=>{const m=MU[e.id]||[[],[]];return(m[0].length?`<b>${m[0].map(k=>MN[k]).join(', ')}</b>`:'')+(m[1].length?`, y también ${m[1].map(k=>MN[k].toLowerCase()).join(', ')}`:'')};
 
 /* vídeo de YouTube que rellena su caja (recorta lo que sobra) */
-function video(box,e){const k=e?(VID[e.id]||''):'';if(box.dataset.k===k)return;box.dataset.k=k;box.innerHTML='';box.classList.toggle('fill',!!e&&e.cat==='mob');if(!e||!k)return;
+function video(box,e){const k=e?(VID[e.id]==='local'?'local:'+e.id:VID[e.id]||''):'';if(box.dataset.k===k)return;box.dataset.k=k;box.innerHTML='';box.classList.toggle('fill',!!e&&e.cat==='mob');if(!e||!k)return;
+ if(k.startsWith('local')){const v=document.createElement('video');v.src=`mov/${e.id}.mp4`;v.poster=`mov/${e.id}.jpg`;v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;
+  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';box.appendChild(v);v.play().catch(()=>{});return}
  {const v=VID[e.id];const f=document.createElement('iframe');
   f.src=`https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&loop=1&playlist=${v}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
   f.allow='autoplay; encrypted-media';f.title='Vídeo: '+e.name;box.appendChild(f);fit(box)}}
@@ -338,7 +341,7 @@ const tiles=c=>LIB.filter(e=>e.cat===c).map(e=>`<button class="tile" data-x="${e
 $('kbGrid').innerHTML=tiles('kb');$('mobGrid').innerHTML=tiles('mob');
 $('kbGrid').onclick=$('mobGrid').onclick=e=>{const b=e.target.closest('[data-x]');if(b)openEx(LX[b.dataset.x])};
 function openEx(e){$('ex').classList.remove('hide');document.body.style.overflow='hidden';video($('exV'),e);
- $('exK').textContent=e.cat==='mob'?'Movilidad, '+(e.sides?'30 s por lado':'30 s'):'Kettlebell';$('exN').textContent=e.name;$('exM').innerHTML=muLine(e);$('exC').innerHTML=e.cue;$('exY').href=`https://www.youtube.com/watch?v=${VID[e.id]}`}
+ $('exK').textContent=e.cat==='mob'?'Movilidad, '+(e.sides?'30 s por lado':'30 s'):'Kettlebell';$('exN').textContent=e.name;$('exM').innerHTML=muLine(e);$('exC').innerHTML=e.cue;$('exY').href=VID[e.id]==='local'?'https://www.instagram.com/reel/Dgvb-gxI-qD/':`https://www.youtube.com/watch?v=${VID[e.id]}`;$('exY').textContent=VID[e.id]==='local'?'Ver el reel original':'Ver el vídeo en YouTube'}
 $('exX').onclick=()=>{$('ex').classList.add('hide');video($('exV'),null);document.body.style.overflow=''};
 
 /* ---------- entrenos guardados ---------- */
