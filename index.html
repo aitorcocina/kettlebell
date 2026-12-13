@@ -134,7 +134,8 @@ img{display:block}
 .vwrap{position:relative;background:var(--iron);overflow:hidden}
 .vwrap iframe{position:absolute;border:0;pointer-events:none}
 .vwrap.fill iframe{inset:0;width:100%;height:100%}
-.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--iron)}
+#ex .vwrap.fill{height:auto!important;aspect-ratio:3/4;max-height:72vh}
 .fx{position:absolute;top:calc(var(--st) + 14px);right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--chalk);display:grid;place-items:center}
 .fx svg{width:18px;height:18px;stroke:var(--iron);stroke-width:2.4;fill:none}
 .ficha{max-width:780px;margin:0 auto;padding:22px 22px calc(40px + var(--sb))}
